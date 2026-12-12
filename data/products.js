@@ -13,13 +13,18 @@ const DATA_PRODUCTOS = [
 
   // === ACEITES Y SALSAS ===
 
-
   // === DESPENSA DULCE ===
 
   // === PANADERÍA Y BÁSICOS ===
 
   // === BEBIDAS ===
-
+{ 
+    id: "agua_embotellada",      
+    nombre: "Agua Embotellada",               
+    marca: "FLOTTE", 
+    categoria: "Bebidas",  
+    imagen: "img/products/Agua-Embotellada.png" 
+},
   // === LIMPIEZA E HIGIENE ===
 
 ];
