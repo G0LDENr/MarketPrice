@@ -1,0 +1,96 @@
+<section id="seccion-calculadora" class="vista">
+  <h2 class="titulo-calculadora">Calculadora de Precios</h2>
+
+  <!-- Botón para abrir el modal principal -->
+  <button id="btn-abrir-modal" class="btn-seleccionar">
+    <i data-lucide="plus"></i> Seleccionar un producto
+  </button>
+
+  <!-- Texto por defecto si no hay producto -->
+  <p id="texto-vacio" class="texto-vacio">No has agregado ningún producto.</p>
+
+  <!-- Zona del producto seleccionado -->
+  <div id="producto-seleccionado" class="producto-seleccionado" hidden>
+    
+    <div class="card-producto-top">
+      <img id="calc-imagen" src="" alt="" class="calc-imagen">
+      <h3 id="calc-nombre"></h3>
+      <p id="calc-marca" class="calc-marca"></p>
+    </div>
+    
+    <div class="input-group">
+      <input id="mercado" type="number" step="0.01" inputmode="decimal" placeholder="Precio de mercado">
+    </div>
+
+    <!-- Resultados (se calculan al instante) -->
+    <section id="resultados" class="resultados" hidden>
+      <h2>Opciones de precio</h2>
+
+      <div class="opcion verde">
+        <div class="opcion-info">
+          <h3>Conservadora</h3>
+          <small>+5% · Máxima satisfacción</small>
+        </div>
+        <div class="opcion-precio" id="p-bajo">—</div>
+      </div>
+
+      <div class="opcion amarillo">
+        <div class="opcion-info">
+          <h3>Equilibrada</h3>
+          <small>+7,5% · Mejor balance</small>
+        </div>
+        <div class="opcion-precio" id="p-medio">—</div>
+      </div>
+
+      <div class="opcion rojo">
+        <div class="opcion-info">
+          <h3>Alta</h3>
+          <small>+10% · Máximo beneficio</small>
+        </div>
+        <div class="opcion-precio" id="p-alto">—</div>
+      </div>
+    </section>
+  </div>
+
+</section>
+
+<!-- ================= MODAL PRINCIPAL (EN MEDIO CON BUSCADOR) ================= -->
+<div id="modal-productos" class="modal-overlay">
+  <div class="modal-contenido">
+    
+    <!-- Header del modal -->
+    <div class="modal-header">
+      <h2>Selecciona un producto</h2>
+      <button id="btn-cerrar-modal" class="btn-cerrar-modal"><i data-lucide="x"></i></button>
+    </div>
+
+    <!-- Buscador y Filtro dentro del modal -->
+    <div class="modal-buscador-contenedor">
+      <div class="buscador-input-group">
+        <i data-lucide="search"></i>
+        <input type="text" id="input-buscador-modal" placeholder="Buscar producto...">
+      </div>
+      <button id="btn-abrir-filtro-modal" class="btn-filtro-icon">
+        <i data-lucide="sliders-horizontal"></i>
+      </button>
+    </div>
+
+    <!-- Grid de productos -->
+    <div id="modal-grid" class="modal-grid">
+      <!-- Aquí se inyectan los productos por JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL DE FILTRO (DESDE ABAJO) ================= -->
+<div id="modal-filtro-calculadora" class="modal-bottom-overlay">
+  <div class="modal-bottom-content">
+    <div class="modal-bottom-header">
+      <h2>Filtrar por categoría</h2>
+      <button id="btn-cerrar-filtro-calculadora" class="btn-cerrar-modal"><i data-lucide="x"></i></button>
+    </div>
+    <div id="filtro-categorias-calculadora" class="filtro-categorias">
+      <!-- Las categorías se inyectan por JS -->
+    </div>
+  </div>
+</div>

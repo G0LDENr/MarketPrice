@@ -1,0 +1,27 @@
+<section id="seccion-productos" class="vista">
+  
+  <div class="buscador-contenedor">
+    <div class="buscador-input-group">
+      <i data-lucide="search"></i>
+      <input type="text" id="input-buscador" placeholder="Buscar producto...">
+    </div>
+    <button id="btn-abrir-filtro" class="btn-filtro-icon">
+      <i data-lucide="sliders-horizontal"></i>
+    </button>
+  </div>
+
+  <ul id="lista-productos" class="lista-productos"></ul>
+</section>
+
+<!-- MODAL FILTRO (Desde abajo) -->
+<div id="modal-filtro" class="modal-bottom-overlay">
+  <div class="modal-bottom-content">
+    <div class="modal-bottom-header">
+      <h2>Filtrar por categoría</h2>
+      <button id="btn-cerrar-filtro" class="btn-cerrar-modal"><i data-lucide="x"></i></button>
+    </div>
+    <div id="filtro-categorias" class="filtro-categorias">
+      <!-- Las categorías se inyectan por JS -->
+    </div>
+  </div>
+</div>

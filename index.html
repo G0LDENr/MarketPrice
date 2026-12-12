@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#1f2933">
+  <title>MarketPrice</title>
+  <link rel="manifest" href="manifest.json">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/splash.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/calculadora.css">
+  <link rel="stylesheet" href="css/productos.css">
+  <link rel="stylesheet" href="css/barra.css">
+  <link rel="icon" type="image/png" href="icons/Icon.png">
+</head>
+<body>
+
+  <!-- SPLASH (Ruta de la imagen corregida) -->
+  <div id="splash" class="splash">
+    <img src="icons/Icon.png" alt="MarketPrice" class="splash-logo-img">
+    <h1 class="splash-titulo">MarketPrice</h1>
+    <p class="splash-loading">Cargando<span class="puntos"></span></p>
+  </div>
+
+  <div id="overlay" class="overlay"></div>
+
+  <aside id="menu-lateral" class="menu-lateral">
+    <div class="menu-lateral-header">
+      <h2 class="logo">
+        <span class="logo-market">Market</span><span class="logo-price">Price</span>
+      </h2>
+      <button id="cerrar-menu" class="btn-cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <nav class="menu-lateral-nav">
+      <a href="#" class="menu-item" data-seccion="configuracion"><i data-lucide="settings"></i><span>Configuración</span></a>
+      <a href="#" class="menu-item" data-seccion="informacion"><i data-lucide="info"></i><span>Información</span></a>
+    </nav>
+  </aside>
+
+  <div id="app" class="app-oculta">
+    <header class="app-header">
+      <button id="btn-menu" class="btn-menu">
+        <span></span><span></span><span></span>
+      </button>
+      <h1 class="logo">
+        <span class="logo-market">Market</span><span class="logo-price">Price</span>
+      </h1>
+    </header>
+
+    <main id="contenedor-vistas" class="app-main"></main>
+
+    <nav class="barra-inferior">
+      <button class="tab activo" data-seccion="productos">
+        <i data-lucide="package"></i><span>Productos</span>
+      </button>
+      <button class="tab" data-seccion="calculadora">
+        <i data-lucide="calculator"></i><span>Calculadora</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="data/products.js"></script>
+  <script src="js/calculadora.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

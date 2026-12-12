@@ -1,0 +1,40 @@
+.splash {
+  position: fixed; top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 999999;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: linear-gradient(160deg, var(--azul-oscuro) 0%, var(--azul-medio) 100%);
+  color: #fff;
+  transition: opacity .6s ease, visibility .6s ease;
+  overflow: hidden;
+}
+.splash.oculto { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.splash-logo-img {
+  width: 140px; height: auto; max-width: 40vw;
+  opacity: 0; transform: translateY(-160px);
+  animation: caerLogo 1.2s cubic-bezier(.34, 1.56, .64, 1) forwards;
+}
+@keyframes caerLogo {
+  0%   { opacity: 0; transform: translateY(-160px) scale(.7); }
+  60%  { opacity: 1; transform: translateY(20px)  scale(1.1); }
+  80%  { transform: translateY(-8px) scale(.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.splash-titulo {
+  margin-top: 1rem; font-size: 1.6rem; font-weight: 700;
+  letter-spacing: 1px; opacity: 0;
+  animation: aparecer .8s ease .5s forwards;
+}
+.splash-loading {
+  margin-top: 2rem; font-size: .95rem; letter-spacing: 2px;
+  color: #cfd8dc; text-transform: uppercase; opacity: 0;
+  animation: aparecer .8s ease .9s forwards;
+}
+@keyframes aparecer { to { opacity: 1; } }
+.puntos::after { content: ""; animation: puntos 1.4s steps(4, end) infinite; }
+@keyframes puntos {
+  0% { content: ""; } 25% { content: "."; }
+  50% { content: ".."; } 75% { content: "..."; } 100% { content: ""; }
+}

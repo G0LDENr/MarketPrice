@@ -1,0 +1,38 @@
+:root {
+  --verde: #2e7d32; --verde-claro: #e8f5e9;
+  --amarillo: #f9a825; --amarillo-claro: #fff8e1;
+  --rojo: #c62828; --rojo-claro: #ffebee;
+  --gris: #f5f5f5; --texto: #212121;
+  --sombra: 0 2px 8px rgba(0,0,0,.08);
+  --azul-oscuro: #1f2933; --azul-medio: #2b3a47;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100dvh; /* Evita que el teclado empuje la pantalla */
+  overflow: hidden; /* El scroll se maneja en el main */
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--gris);
+  color: var(--texto);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-oculta { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* Contenedor de vistas con scroll interno */
+.app-main {
+  flex: 1;
+  padding: 1rem 1rem 6rem; /* Espacio para la barra inferior */
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-footer { display: none; }
