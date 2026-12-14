@@ -22,7 +22,7 @@ function renderListaProductos() {
     const li = document.createElement("li");
     li.className = "producto-card";
     li.innerHTML = `
-      <img src="${p.imagen}" alt="${p.nombre}" class="producto-img" onerror="this.src='img/default.png'">
+      <img src="${p.imagen}" alt="${p.nombre}" class="producto-img" onerror="this.src='img/products/default.png'">
       <div class="producto-info">
         <span class="producto-nombre">${p.nombre}</span>
         <span class="producto-marca">${p.marca}</span>
@@ -41,52 +41,45 @@ function inicializarProductos() {
 
   if (!inputBuscador || !btnFiltro || !modalFiltro) return;
 
-  // Limpiamos eventos anteriores clonando (opcional, pero evita duplicados)
-  const newBtnFiltro = btnFiltro.cloneNode(true);
-  btnFiltro.parentNode.replaceChild(newBtnFiltro, btnFiltro);
-
-  // 1. Buscador
   inputBuscador.addEventListener("input", (e) => {
     textoBusqueda = e.target.value;
     renderListaProductos();
   });
 
-  // 2. Categorías
-  listaCategorias.innerHTML = `<button class="categoria-item ${filtroCategoriaActual === 'todas' ? 'activa' : ''}" data-cat="todas">Todas las categorías</button>`;
-  CATEGORIAS.sort().forEach(cat => {
-    const btn = document.createElement("button");
-    btn.className = `categoria-item ${filtroCategoriaActual === cat ? 'activa' : ''}`;
-    btn.dataset.cat = cat;
-    btn.textContent = cat;
-    listaCategorias.appendChild(btn);
-  });
+  if (listaCategorias) {
+    listaCategorias.innerHTML = `<button class="categoria-item ${filtroCategoriaActual === 'todas' ? 'activa' : ''}" data-cat="todas">Todas las categorías</button>`;
+    CATEGORIAS.sort().forEach(cat => {
+      const btn = document.createElement("button");
+      btn.className = `categoria-item ${filtroCategoriaActual === cat ? 'activa' : ''}`;
+      btn.dataset.cat = cat;
+      btn.textContent = cat;
+      listaCategorias.appendChild(btn);
+    });
+  }
 
-  // 3. Abrir modal
-  newBtnFiltro.addEventListener("click", (e) => {
-    e.preventDefault();
+  btnFiltro.addEventListener("click", () => {
     modalFiltro.classList.add("activo");
     if (window.lucide) lucide.createIcons();
   });
-
-  // 4. Cerrar modal
-  btnCerrarFiltro.addEventListener("click", () => modalFiltro.classList.remove("activo"));
+  
+  if (btnCerrarFiltro) btnCerrarFiltro.addEventListener("click", () => modalFiltro.classList.remove("activo"));
   modalFiltro.addEventListener("click", (e) => {
     if (e.target === modalFiltro) modalFiltro.classList.remove("activo");
   });
 
-  // 5. Seleccionar categoría
-  listaCategorias.addEventListener("click", (e) => {
-    const btn = e.target.closest(".categoria-item");
-    if (!btn) return;
+  if (listaCategorias) {
+    listaCategorias.addEventListener("click", (e) => {
+      const btn = e.target.closest(".categoria-item");
+      if (!btn) return;
 
-    filtroCategoriaActual = btn.dataset.cat;
-    listaCategorias.querySelectorAll(".categoria-item").forEach(b => b.classList.remove("activa"));
-    btn.classList.add("activa");
+      filtroCategoriaActual = btn.dataset.cat;
+      listaCategorias.querySelectorAll(".categoria-item").forEach(b => b.classList.remove("activa"));
+      btn.classList.add("activa");
 
-    modalFiltro.classList.remove("activo");
-    renderListaProductos();
-  });
+      modalFiltro.classList.remove("activo");
+      renderListaProductos();
+    });
+  }
 
-  // Render inicial
   renderListaProductos();
 }
