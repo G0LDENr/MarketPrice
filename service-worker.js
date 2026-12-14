@@ -1,4 +1,4 @@
-const CACHE = "marketprice-v1.3.3";
+const CACHE = "marketprice-v1.3.5";
 const ARCHIVOS = [
   "./", 
   "./index.html",

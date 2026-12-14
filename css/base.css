@@ -18,8 +18,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--gris); /* Fondo gris claro para que resalten las tarjetas blancas */
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--gris);
   color: var(--texto);
 }
 
@@ -36,14 +36,10 @@ body {
 }
 
 /* =========================================================
-   DISEÑO DEL SCROLL (SIMPLE Y TRANSPARENTE)
+   DISEÑO DEL SCROLL (MINIMALISTA)
    ========================================================= */
-.app-main::-webkit-scrollbar {
-  width: 6px;
-}
-.app-main::-webkit-scrollbar-track {
-  background: transparent;
-}
+.app-main::-webkit-scrollbar { width: 6px; }
+.app-main::-webkit-scrollbar-track { background: transparent; }
 .app-main::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.1);
   border-radius: 10px;
@@ -53,12 +49,50 @@ body {
 .app-main:active::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.3); 
 }
-
-/* Firefox */
 .app-main {
   scrollbar-width: thin;
   scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
 }
-.app-main:hover {
-  scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+
+/* =========================================================
+   PULL TO REFRESH (Círculo de recarga)
+   ========================================================= */
+.ptr-indicator {
+  position: absolute;
+  top: 60px; /* Debajo del header */
+  left: 50%;
+  transform: translateX(-50%) translateY(-50px);
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+  opacity: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.ptr-indicator.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ptr-indicator i {
+  color: var(--verde);
+  width: 24px;
+  height: 24px;
+  transition: transform 0.2s ease;
+}
+
+/* Animación de giro infinito al recargar */
+.ptr-indicator.girando i {
+  animation: girar 1s linear infinite;
+}
+
+@keyframes girar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
