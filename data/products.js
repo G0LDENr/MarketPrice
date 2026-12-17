@@ -45,6 +45,27 @@ const DATA_PRODUCTOS = [
   categoria: "Lácteos",  
   imagen: "img/products/leche-x6.png" 
 },
+{ 
+  id: "queso_c",      
+  nombre: "Queso",               
+  marca: "COMTÉ", 
+  categoria: "Lácteos",  
+  imagen: "img/products/queso-C.png" 
+},
+{ 
+  id: "yogur-f",      
+  nombre: "Yogur",               
+  marca: "Fragen", 
+  categoria: "Lácteos",  
+  imagen: "img/products/yogur-F.png" 
+},
+{ 
+  id: "huevo_x8",      
+  nombre: "Huevo x 8",               
+  marca: "BIO", 
+  categoria: "Huevos",  
+  imagen: "img/products/huevo-x8.png" 
+},
 
   // === ACEITES Y SALSAS ===
 { 
@@ -98,13 +119,20 @@ const DATA_PRODUCTOS = [
   categoria: "Dulces",  
   imagen: "img/products/Chocolatina-C.png" 
 },
+{ 
+  id: "dulces-b",      
+  nombre: "Dulces",               
+  marca: "BONBEK", 
+  categoria: "Dulces",  
+  imagen: "img/products/Dulces-B.png" 
+},
 
   // === UNTABLES ===
 { 
   id: "crema_cacahuate",      
   nombre: "Crema de Cacahuate",               
   marca: "Peanut Butter", 
-  categoria: "Infuciones",  
+  categoria: "Untables",  
   imagen: "img/products/Crema-Cacahuete-P.png" 
 },
 
@@ -116,6 +144,28 @@ const DATA_PRODUCTOS = [
   categoria: "Bebidas",  
   imagen: "img/products/Agua-Embotellada.png" 
 },
+{ 
+  id: "zumo_manzana_b",      
+  nombre: "Zumo de Manzana",               
+  marca: "BIO", 
+  categoria: "Bebidas",  
+  imagen: "img/products/Zumo-Manzana-B.png" 
+},
+{ 
+  id: "zumo_naranja_b",      
+  nombre: "Zumo de Naranja",               
+  marca: "BIO", 
+  categoria: "Bebidas",  
+  imagen: "img/products/Zumo-Naranja-B.png" 
+},
+{ 
+  id: "gaseosa-c",      
+  nombre: "Gaseosa",               
+  marca: "COLA", 
+  categoria: "Bebidas",  
+  imagen: "img/products/Gaseosa-C.png" 
+},
+
   // === LIMPIEZA E HIGIENE ===
 { 
   id: "papel_higienico_d",      
@@ -123,6 +173,41 @@ const DATA_PRODUCTOS = [
   marca: "Doudou", 
   categoria: "Limpieza",  
   imagen: "img/products/Papel-Higienico-D.png" 
+},
+{ 
+  id: "jabon_mano_s",      
+  nombre: "Jabón de Manos",               
+  marca: "Savion", 
+  categoria: "Limpieza",  
+  imagen: "img/products/Jabon-Manos-S.png" 
+},
+{ 
+  id: "lejia_j",      
+  nombre: "Lejía",               
+  marca: "JAJA", 
+  categoria: "Limpieza",  
+  imagen: "img/products/Lejia-J.png" 
+},
+{ 
+  id: "champu_k",      
+  nombre: "Champú",               
+  marca: "Kaya", 
+  categoria: "Limpieza",  
+  imagen: "img/products/Champu-K.png" 
+},
+{ 
+  id: "limpiador_t",      
+  nombre: "Limpiador",               
+  marca: "TOUPROP", 
+  categoria: "Limpieza",  
+  imagen: "img/products/Limpiador-T.png" 
+},
+{ 
+  id: "pastilla_lavavajillas_c",      
+  nombre: "Pastilla Lavavajillas",               
+  marca: "CLEANDISH", 
+  categoria: "Limpieza",  
+  imagen: "img/products/Pastilla-Lavavajillas-C.png" 
 },
 
   // === INFUCIONES E CONDIMENTOS===
@@ -167,7 +252,7 @@ const DATA_PRODUCTOS = [
   id: "arroz_basmati_l",      
   nombre: "Arroz Basmati",               
   marca: "Lust' Pacru", 
-  categoria: "Cereales",  
+  categoria: "Legumbres",  
   imagen: "img/products/Arroz-Basmati-L.png" 
 },
 
